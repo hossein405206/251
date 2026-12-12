@@ -1,0 +1,18 @@
+services:
+  android:
+    image: budtmo/docker-android:emulator_11.0
+    container_name: project-251-android
+    privileged: true
+    restart: unless-stopped
+    ports:
+      - "${WEB_VNC_PORT:-6080}:6080"
+      # Keep ADB bound to localhost by default; do not expose it publicly.
+      - "127.0.0.1:${ADB_PORT:-5555}:5555"
+    environment:
+      WEB_VNC: "true"
+      EMULATOR_DEVICE: "${EMULATOR_DEVICE:-Samsung Galaxy S10}"
+    volumes:
+      - ./data:/home/androidusr
+    devices:
+      - /dev/kvm:/dev/kvm
+    shm_size: "2gb"
