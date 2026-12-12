@@ -10,6 +10,7 @@ services:
       - "127.0.0.1:${ADB_PORT:-5555}:5555"
     environment:
       WEB_VNC: "true"
+      VNC_PASSWORD: "${VNC_PASSWORD:?Set VNC_PASSWORD in .env}"
       EMULATOR_DEVICE: "${EMULATOR_DEVICE:-Samsung Galaxy S10}"
     volumes:
       - ./data:/home/androidusr
