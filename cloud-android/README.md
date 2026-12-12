@@ -20,7 +20,7 @@ The emulator image requires a Linux host capable of running Android emulator con
 ## Start on a compatible Linux host
 
 1. Install Docker Engine and the Docker Compose plugin.
-2. Copy `.env.example` to `.env` and review the settings.
+2. Copy `.env.example` to `.env`, replace the sample VNC password with a strong unique password, and review the settings.
 3. Start the service:
 
    ```bash
